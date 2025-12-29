@@ -11,17 +11,30 @@ public class EnemyController : MonoBehaviour
     {
         if (!isAttacking)
         {
-            // 向左移動（和玩家相反）
             transform.Translate(Vector2.left * speed * Time.deltaTime);
         }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("PlayerBase"))
+        if (other.CompareTag("PlayerUnit"))
         {
             isAttacking = true;
-            other.GetComponent<BaseController>().TakeDamage(attack);
+            UnitController unit = other.GetComponent<UnitController>();
+            if (unit != null)
+            {
+                unit.TakeDamage(attack);
+            }
+        }
+        else if (other.CompareTag("PlayerBase"))
+        {
+            isAttacking = true;
+            BaseController baseCtrl = other.GetComponent<BaseController>();
+            if (baseCtrl != null)
+            {
+                baseCtrl.TakeDamage(attack);
+            }
+            Die(); // 攻擊基地後自爆消失
         }
     }
 
@@ -30,7 +43,13 @@ public class EnemyController : MonoBehaviour
         hp -= damage;
         if (hp <= 0)
         {
-            Destroy(gameObject);
+            Die();
         }
+    }
+
+    void Die()
+    {
+        Debug.Log(gameObject.name + " 死亡！");
+        Destroy(gameObject);
     }
 }

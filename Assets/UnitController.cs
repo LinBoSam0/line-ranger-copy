@@ -20,7 +20,27 @@ public class UnitController : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             isAttacking = true;
-            // 在這裡觸發攻擊邏輯
+            // 攻擊敵人
+            EnemyController enemy = other.GetComponent<EnemyController>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(attack);
+            }
         }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        hp -= damage;
+        if (hp <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        Debug.Log(gameObject.name + " 死亡！");
+        Destroy(gameObject); // 消失
     }
 }
