@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4938987579226142261}
   - component: {fileID: 1188476193797324812}
-  - component: {fileID: -5374118529335456293}
   - component: {fileID: 144338727037808744}
+  - component: {fileID: 3734754182343291645}
   - component: {fileID: -4954953823165550875}
   m_Layer: 0
   m_Name: EnemyUnit
@@ -93,21 +93,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &-5374118529335456293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6975016504120288069}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c5776b24a2783b44be45c606fe2217f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  speed: 2
-  hp: 100
-  attack: 10
 --- !u!58 &144338727037808744
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -144,6 +129,21 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.125
+--- !u!114 &3734754182343291645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6975016504120288069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c5776b24a2783b44be45c606fe2217f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  speed: 2
+  hp: 10
+  attack: 10
 --- !u!50 &-4954953823165550875
 Rigidbody2D:
   serializedVersion: 5

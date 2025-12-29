@@ -17,21 +17,35 @@ public class UnitController : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        // 攻擊敵人
         if (other.CompareTag("Enemy"))
         {
             isAttacking = true;
-            // 攻擊敵人
             EnemyController enemy = other.GetComponent<EnemyController>();
             if (enemy != null)
             {
                 enemy.TakeDamage(attack);
             }
         }
+        // 攻擊敵方基地
+        else if (other.CompareTag("EnemyBase"))
+        {
+            isAttacking = true;
+            BaseController baseCtrl = other.GetComponent<BaseController>();
+            if (baseCtrl != null)
+            {
+                baseCtrl.TakeDamage(attack);
+            }
+            Die(); // 攻擊基地後自爆
+        }
     }
 
+    // 玩家角色受傷
     public void TakeDamage(int damage)
     {
         hp -= damage;
+        Debug.Log(gameObject.name + " HP: " + hp);
+
         if (hp <= 0)
         {
             Die();
@@ -41,6 +55,6 @@ public class UnitController : MonoBehaviour
     void Die()
     {
         Debug.Log(gameObject.name + " 死亡！");
-        Destroy(gameObject); // 消失
+        Destroy(gameObject);
     }
 }
