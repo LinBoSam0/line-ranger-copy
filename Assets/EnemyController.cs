@@ -3,7 +3,7 @@ using UnityEngine;
 public class EnemyController : MonoBehaviour
 {
     public float speed = 2f;
-    public int hp = 100;
+    public int hp = 10;
     public int attack = 10;
     private bool isAttacking = false;
 
